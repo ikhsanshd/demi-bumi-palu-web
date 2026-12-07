@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Buat akun admin — Demi Bumi Palu</title>
+  <link rel="icon" href="/img/logo.png" />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:#062538;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#0d2233;padding:40px 20px;display:grid;place-items:center}
+    .card{background:#fff;border-radius:24px;padding:32px 30px;width:100%;max-width:560px}
+    h1{font-size:22px;margin:0 0 8px}
+    p,li{color:#4a5a67;line-height:1.6;font-size:15px}
+    label{display:block;font-weight:600;font-size:14px;margin:14px 0}
+    input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1.5px solid #d6dde3;border-radius:12px;font:inherit;font-size:15px}
+    textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px;min-height:90px;background:#f6f3ec}
+    .row{display:flex;gap:8px;align-items:flex-end}.row label{flex:1;margin-bottom:0}
+    button{padding:12px 20px;border:0;border-radius:999px;background:#fdbb5c;color:#062538;font:inherit;font-weight:700;cursor:pointer}
+    button.sec{background:#e9eef2}
+    .out{display:none;margin-top:22px;border-top:1px solid #e3e8ec;padding-top:18px}
+    .note{font-size:13px;color:#7a8893}
+    .ok{color:#2e8b3d;font-weight:600;font-size:14px;min-height:1.4em}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>Buat akun admin</h1>
+    <p>Halaman ini mengubah password menjadi kode acak untuk disimpan di Vercel. Semuanya diproses di browser ini saja. Password tidak dikirim ke mana pun.</p>
+
+    <form id="f">
+      <label>Username<input id="u" required pattern="[A-Za-z0-9._\-]{3,40}" title="3–40 huruf, angka, titik, strip atau garis bawah" placeholder="mis. putri" autocomplete="off"></label>
+      <div class="row">
+        <label>Password<input id="p" required minlength="10" autocomplete="new-password" placeholder="minimal 10 karakter"></label>
+        <button type="button" class="sec" id="gen">Buat acak</button>
+      </div>
+      <p class="note">Catat username dan password ini, lalu berikan ke teman yang akan menjadi admin.</p>
+      <button type="submit">Buat kode akun</button>
+    </form>
+
+    <section class="out" id="out">
+      <label>Kode akun (salin ke Vercel)<textarea id="line" readonly></textarea></label>
+      <button type="button" id="copy">Salin kode</button> <span class="ok" id="msg"></span>
+      <ol>
+        <li>Buka Vercel → proyek <b>demi-bumi-palu-web</b> → Settings → Environment Variables.</li>
+        <li>Variabel <b>ADMIN_USERS</b> berisi semua akun, satu kode per baris. Tambahkan kode ini di baris baru (atau buat variabelnya jika belum ada).</li>
+        <li>Simpan, lalu lakukan Redeploy.</li>
+        <li>Untuk menghapus admin, hapus barisnya dari ADMIN_USERS lalu Redeploy.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    const ITER = 210000
+    const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('')
+    document.getElementById('gen').onclick = () => {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'
+      const r = crypto.getRandomValues(new Uint32Array(14))
+      document.getElementById('p').value = [...r].map((n) => chars[n % chars.length]).join('')
+    }
+    document.getElementById('f').onsubmit = async (e) => {
+      e.preventDefault()
+      const user = document.getElementById('u').value.trim().toLowerCase()
+      const pass = document.getElementById('p').value
+      const salt = crypto.getRandomValues(new Uint8Array(16))
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveBits'])
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: ITER }, key, 256)
+      document.getElementById('line').value = `${user}:${hex(salt)}:${hex(bits)}`
+      document.getElementById('out').style.display = 'block'
+      document.getElementById('msg').textContent = ''
+    }
+    document.getElementById('copy').onclick = async () => {
+      await navigator.clipboard.writeText(document.getElementById('line').value)
+      document.getElementById('msg').textContent = 'Tersalin!'
+    }
+  </script>
+</body>
+</html>

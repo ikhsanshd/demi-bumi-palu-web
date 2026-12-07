@@ -10,5 +10,16 @@
 </head>
 <body>
   <script src="https://unpkg.com/@sveltia/cms@0.271.2/dist/sveltia-cms.js"></script>
+  <script>
+    // Ganti teks tombol login bawaan agar admin tahu harus memakai username & password.
+    new MutationObserver(() => {
+      for (const b of document.querySelectorAll('button')) {
+        if (/Sign In with/i.test(b.textContent) && !b.dataset.dbp) {
+          b.dataset.dbp = '1'
+          b.textContent = 'Masuk admin'
+        }
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true })
+  </script>
 </body>
 </html>
