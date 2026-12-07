@@ -1,0 +1,215 @@
+# Panel admin Demi Bumi Palu (Sveltia CMS).
+# Setiap kali admin menekan "Simpan", perubahan langsung di-commit ke GitHub,
+# lalu Vercel membangun ulang website secara otomatis (sekitar 1 menit).
+backend:
+  name: github
+  repo: ikhsanshd/demi-bumi-palu-web
+  branch: main
+  base_url: https://www.demibumipalu.com
+  auth_endpoint: api/auth
+  commit_messages:
+    create: "Tambah {{collection}} “{{slug}}” lewat admin"
+    update: "Ubah {{collection}} “{{slug}}” lewat admin"
+    delete: "Hapus {{collection}} “{{slug}}” lewat admin"
+    uploadMedia: "Unggah “{{path}}” lewat admin"
+    deleteMedia: "Hapus “{{path}}” lewat admin"
+
+site_url: https://www.demibumipalu.com
+display_url: https://www.demibumipalu.com
+logo_url: /img/logo.png
+locale: id
+
+media_folder: public/img
+public_folder: /img
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  # ---------------- BERITA ----------------
+  - name: berita
+    label: Berita & Artikel
+    label_singular: Berita
+    description: Tulis, ubah, atau hapus berita. Centang "Draf" untuk menyimpan tanpa menampilkannya di website.
+    folder: content/berita
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: [date, title, category]
+    preview_path: "berita/{{slug}}"
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: date, label: Tanggal, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD" }
+      - name: category
+        label: Kategori
+        widget: select
+        default: Berita
+        options: [Berita, Forum, Diskusi, Edukasi, Kampanye, Kolaborasi, Opini, Pengumuman]
+      - { name: cover, label: Foto sampul, widget: image, required: false, hint: "Disarankan foto mendatar (landscape), minimal lebar 1200px." }
+      - { name: excerpt, label: Ringkasan singkat, widget: text, required: false, hint: "1–2 kalimat yang tampil di kartu berita." }
+      - { name: author, label: Penulis, widget: string, default: Tim Media Demi Bumi Palu }
+      - { name: draft, label: Draf (sembunyikan dari website), widget: boolean, default: false }
+      - { name: body, label: Isi berita, widget: markdown, hint: "Bisa menambahkan judul kecil, daftar, kutipan, tautan, dan foto di dalam isi." }
+
+  # ---------------- HALAMAN BERANDA ----------------
+  - name: halaman
+    label: Isi Halaman Beranda
+    description: Teks dan foto di halaman utama website.
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Beranda, Tentang & Kontak
+        file: content/site.json
+        fields:
+          - name: hero
+            label: Bagian paling atas (hero)
+            widget: object
+            fields:
+              - { name: tagline, label: Tagline, widget: string }
+              - { name: lead, label: Kalimat pembuka, widget: text }
+              - { name: image, label: Foto besar, widget: image }
+              - { name: caption_label, label: Label foto, widget: string, required: false }
+              - { name: caption, label: Keterangan foto, widget: text, required: false }
+          - { name: marquee, label: Kata-kata berjalan, widget: list, hint: "Pisahkan dengan koma." }
+          - name: stats
+            label: Angka capaian
+            widget: list
+            summary: "{{value}}{{suffix}} — {{label}}"
+            fields:
+              - { name: value, label: Angka, widget: number, value_type: int }
+              - { name: suffix, label: Akhiran (mis. +), widget: string, required: false }
+              - { name: label, label: Keterangan, widget: string }
+          - { name: manifesto, label: Manifesto (kalimat besar), widget: text }
+          - name: about
+            label: Tentang kami
+            widget: object
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: body, label: Deskripsi, widget: text }
+              - { name: image, label: Foto, widget: image }
+              - { name: visi, label: Visi, widget: text }
+              - { name: misi, label: Misi, widget: text }
+          - name: strategy
+            label: Strategi penyebarluasan
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: text, label: Penjelasan, widget: string }
+          - name: cta
+            label: Ajakan kolaborasi
+            widget: object
+            fields:
+              - { name: title, label: Judul, widget: string }
+              - { name: button, label: Teks tombol, widget: string }
+          - name: contact
+            label: Kontak
+            widget: object
+            fields:
+              - { name: address, label: Alamat, widget: text }
+              - { name: email, label: Email, widget: string }
+              - { name: instagram, label: Tautan Instagram, widget: string }
+              - { name: instagramHandle, label: Nama akun Instagram, widget: string }
+              - { name: whatsapp, label: "Tautan WhatsApp (https://wa.me/62…)", widget: string }
+              - { name: whatsappLabel, label: Nomor WhatsApp yang ditampilkan, widget: string }
+              - { name: linkedin, label: Tautan LinkedIn, widget: string, required: false }
+
+      - name: pillars
+        label: Pilar kerja
+        file: content/pillars.json
+        fields:
+          - name: items
+            label: Pilar
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Nama pilar, widget: string }
+              - name: icon
+                label: Ikon
+                widget: select
+                options:
+                  - { label: Grafik (riset), value: chart }
+                  - { label: Dokumen (media), value: media }
+                  - { label: Kalender (acara), value: calendar }
+                  - { label: Toko, value: store }
+                  - { label: Daun (lingkungan), value: leaf }
+                  - { label: Orang (komunitas), value: people }
+              - { name: text, label: Penjelasan, widget: text }
+
+      - name: activities
+        label: Dokumentasi kegiatan
+        file: content/activities.json
+        fields:
+          - name: items
+            label: Kegiatan utama (kartu bergeser)
+            widget: list
+            summary: "{{title}} — {{date}}"
+            fields:
+              - { name: img, label: Foto, widget: image }
+              - { name: tag, label: Label, widget: string }
+              - { name: date, label: Tanggal (teks bebas), widget: string, hint: "Contoh: 4 Februari 2024" }
+              - { name: place, label: Tempat, widget: string }
+              - { name: title, label: Judul, widget: string }
+              - { name: text, label: Deskripsi, widget: text }
+          - name: others
+            label: Kegiatan lainnya (daftar)
+            widget: list
+            summary: "{{when}} — {{text}}"
+            fields:
+              - { name: when, label: Waktu, widget: string }
+              - { name: text, label: Kegiatan, widget: string }
+
+      - name: gallery
+        label: Galeri foto
+        file: content/gallery.json
+        fields:
+          - name: images
+            label: Foto
+            widget: list
+            summary: "{{caption}} {{image}}"
+            fields:
+              - { name: image, label: Foto, widget: image }
+              - { name: caption, label: Keterangan, widget: string, required: false }
+
+      - name: team
+        label: Tim
+        file: content/team.json
+        fields:
+          - name: members
+            label: Anggota
+            widget: list
+            summary: "{{name}} — {{role}}"
+            fields:
+              - { name: name, label: Nama, widget: string }
+              - { name: role, label: Jabatan, widget: string }
+              - { name: img, label: Foto (persegi), widget: image }
+
+      - name: collab
+        label: Komunitas, mitra & penghargaan
+        file: content/collab.json
+        fields:
+          - { name: communities, label: Komunitas, widget: list }
+          - { name: partners, label: Mitra, widget: list }
+          - name: awards
+            label: Penghargaan
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Penghargaan, widget: string }
+              - { name: text, label: Keterangan, widget: string }
+
+      - name: programs
+        label: Program internal
+        file: content/programs.json
+        fields:
+          - name: items
+            label: Program
+            widget: list
+            summary: "{{title}}"
+            fields:
+              - { name: title, label: Nama program, widget: string }
+              - { name: text, label: Penjelasan, widget: string }

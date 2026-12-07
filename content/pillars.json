@@ -1,0 +1,24 @@
+{
+  "items": [
+    {
+      "title": "Research",
+      "icon": "chart",
+      "text": "Riset praktik pembangunan berkelanjutan di Sulawesi Tengah, mencari solusi berdasarkan teori dan data."
+    },
+    {
+      "title": "Media",
+      "icon": "media",
+      "text": "Menyebarluaskan edukasi pembangunan berkelanjutan lewat media sosial maupun media konvensional."
+    },
+    {
+      "title": "Project & Event",
+      "icon": "calendar",
+      "text": "Menjalankan proyek pendukung SDGs dan rangkaian kegiatan khusus untuk kalangan pemuda."
+    },
+    {
+      "title": "Store",
+      "icon": "store",
+      "text": "Memasarkan produk berkelanjutan dan memberi wadah bagi penjual lokal Sulawesi Tengah."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "members": [
+    {
+      "name": "Putri Saviera",
+      "role": "Founder & Chief Executive Officer",
+      "img": "/img/tim01.jpg"
+    },
+    {
+      "name": "Amardani",
+      "role": "Chief Operation Officer",
+      "img": "/img/tim02.jpg"
+    },
+    {
+      "name": "Tesa Lokonika",
+      "role": "Co-Founder & Head of Partnership",
+      "img": "/img/tim03.jpg"
+    },
+    {
+      "name": "Adi Warman",
+      "role": "Head of Project Officer",
+      "img": "/img/tim04.jpg"
+    },
+    {
+      "name": "Mutmainnah",
+      "role": "Head of Internal & Management Member",
+      "img": "/img/tim05.jpg"
+    },
+    {
+      "name": "Aisyah Annisa",
+      "role": "Head of Media & Communication",
+      "img": "/img/tim06.jpg"
+    },
+    {
+      "name": "Runitya",
+      "role": "Head of Research & Creative Education",
+      "img": "/img/tim07.jpg"
+    },
+    {
+      "name": "Riziq",
+      "role": "Media & Communication",
+      "img": "/img/tim08.jpg"
+    },
+    {
+      "name": "Rangga",
+      "role": "Project Officer",
+      "img": "/img/tim09.jpg"
+    },
+    {
+      "name": "Rizmud M.",
+      "role": "Internal Dept, Admin and Finance",
+      "img": "/img/tim10.jpg"
+    },
+    {
+      "name": "Rifka Safitri",
+      "role": "Internal Dept, Admin and Finance",
+      "img": "/img/tim11.jpg"
+    },
+    {
+      "name": "Clarie",
+      "role": "Partnership & Busdev",
+      "img": "/img/tim12.jpg"
+    },
+    {
+      "name": "Tika A.",
+      "role": "Partnership & Busdev",
+      "img": "/img/tim13.jpg"
+    },
+    {
+      "name": "Ridho",
+      "role": "Research & Creative Education",
+      "img": "/img/tim14.jpg"
+    }
+  ]
+}

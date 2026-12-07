@@ -1,0 +1,70 @@
+{
+  "items": [
+    {
+      "img": "/img/lyf2024.jpg",
+      "tag": "Forum",
+      "date": "4 Februari 2024",
+      "place": "Bellrock Cafe, Palu",
+      "title": "Local Youth Forum 2024: Muda Pilih Iklim",
+      "text": "Diskusi arah pembangunan daerah yang berkelanjutan bersama 45 peserta dan calon legislatif dari tiga dapil Palu."
+    },
+    {
+      "img": "/img/fgd2023.jpg",
+      "tag": "Diskusi",
+      "date": "6 Oktober 2023",
+      "place": "Kantor Gubernur",
+      "title": "FGD bersama Newcastle University",
+      "text": "Kondisi lingkungan Palu pasca bencana 28 September 2018, pertambangan ilegal, dan isu lingkungan kepemudaan."
+    },
+    {
+      "img": "/img/expo2023.jpg",
+      "tag": "Pameran",
+      "date": "2023",
+      "place": "HUT Kota Palu",
+      "title": "DBP Exhibition di HUT Kota Palu",
+      "text": "Stan edukasi SDGs yang mengajak pengunjung menuliskan harapan dan aksi kecil mereka untuk bumi."
+    },
+    {
+      "img": "/img/sdgs2023.jpg",
+      "tag": "Forum",
+      "date": "5 April 2023",
+      "place": "Hannah Homestay, Palu",
+      "title": "SDGs Youth Forum 2023",
+      "text": "Pemuda dan komunitas dalam pembangunan berkelanjutan, diikuti 52 peserta dan didukung Hannah Indonesia serta Telkom Indonesia."
+    },
+    {
+      "img": "/img/bappeda.jpg",
+      "tag": "Pemerintah",
+      "date": "14 Oktober 2022",
+      "place": "Bappeda Kota Palu",
+      "title": "Audiensi bersama Bappeda",
+      "text": "Sharing session tentang implementasi Tujuan Pembangunan Berkelanjutan di Kota Palu."
+    },
+    {
+      "img": "/img/roadshow.jpg",
+      "tag": "Edukasi",
+      "date": "Juni–September 2022",
+      "place": "6 sekolah di Palu",
+      "title": "SDGs School Roadshow",
+      "text": "Edukasi agenda SDGs dan kampanye #4AksiDemiBumi untuk lebih dari 500 siswa."
+    }
+  ],
+  "others": [
+    {
+      "when": "Juli–Agustus 2022",
+      "text": "Plastic Management Initiatives bersama SMA Al-Azhar Mandiri Palu."
+    },
+    {
+      "when": "2023–2024",
+      "text": "Seri Live Instagram: Hari Lingkungan Hidup, Hari Ozon, dan Hari Bumi."
+    },
+    {
+      "when": "2023–2024",
+      "text": "Seri \"Teman Sharing\": air bersih, transportasi publik, pertanian berkelanjutan, kesehatan."
+    },
+    {
+      "when": "Berkala",
+      "text": "Pembicara edukasi di sekolah, kampus, dan forum komunitas."
+    }
+  ]
+}

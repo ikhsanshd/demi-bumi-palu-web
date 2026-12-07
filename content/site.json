@@ -1,0 +1,76 @@
+{
+  "hero": {
+    "tagline": "Mendukung Pembangunan Sulteng yang Berkelanjutan #SDGs",
+    "lead": "Organisasi pemuda yang menggerakkan edukasi dan kolaborasi untuk mempercepat pencapaian SDGs di Sulawesi Tengah, khususnya pilar lingkungan.",
+    "image": "/img/hero.jpg",
+    "caption_label": "Dari Palu untuk Sulawesi Tengah",
+    "caption": "Ruang bagi anak muda Sulawesi Tengah untuk tumbuh sebagai pemimpin yang sadar iklim."
+  },
+  "marquee": [
+    "Lingkungan",
+    "Pemuda",
+    "Riset",
+    "Edukasi",
+    "Kolaborasi",
+    "Aksi Iklim",
+    "#SDGs",
+    "Sulawesi Tengah"
+  ],
+  "stats": [
+    {
+      "value": 500,
+      "suffix": "+",
+      "label": "Siswa dari 6 sekolah ikut SDGs School Roadshow 2022"
+    },
+    {
+      "value": 52,
+      "suffix": "",
+      "label": "Peserta SDGs Youth Forum 2023"
+    },
+    {
+      "value": 45,
+      "suffix": "",
+      "label": "Peserta Local Youth Forum 2024"
+    },
+    {
+      "value": 14,
+      "suffix": "",
+      "label": "Anggota tim inti yang menggerakkan program"
+    }
+  ],
+  "manifesto": "Sulawesi Tengah berada di urutan empat terbawah nasional dalam kesiapan mencapai SDGs 2030. Kami percaya perubahan besar dimulai dari kebiasaan kecil di lingkungan terdekat: belajar bersama, berdiskusi, lalu bergerak lewat aksi komunitas yang didukung riset.",
+  "about": {
+    "title": "Perubahan besar dimulai dari kebiasaan kecil",
+    "body": "Demi Bumi Palu berangkat dari keresahan atas rendahnya kesadaran masyarakat terhadap isu sampah plastik, serta kenyataan bahwa target SDGs 2030 tinggal beberapa tahun lagi. Kegiatan kami dirancang secara lokal, kolaboratif, dan konsisten.",
+    "image": "/img/tentang.jpg",
+    "visi": "Mendorong pembangunan berkelanjutan di Sulawesi Tengah dengan menciptakan kesadaran dan aksi nyata masyarakat, khususnya di pilar lingkungan.",
+    "misi": "Membangun wadah interaksi dan kolaborasi lewat edukasi dan inovasi, serta memfasilitasi suara dan pelatihan bagi pemuda dan komunitas."
+  },
+  "strategy": [
+    {
+      "title": "Kesadaran",
+      "text": "bahwa hal kecil adalah bagian dari pembangunan berkelanjutan"
+    },
+    {
+      "title": "Tertarik",
+      "text": "untuk bergerak dan mengubah gaya hidup"
+    },
+    {
+      "title": "Mengajak",
+      "text": "orang lain ikut berkontribusi"
+    }
+  ],
+  "cta": {
+    "title": "Punya ide kegiatan atau ingin bermitra?",
+    "button": "Hubungi via WhatsApp"
+  },
+  "contact": {
+    "address": "Jl. Sis Aljufri No. 41, Palu, Sulawesi Tengah",
+    "email": "demibumipalu@gmail.com",
+    "instagram": "https://www.instagram.com/demibumipalu",
+    "instagramHandle": "@demibumipalu",
+    "whatsapp": "https://wa.me/6282293746080",
+    "whatsappLabel": "0822-9374-6080 (Runitya)",
+    "linkedin": ""
+  }
+}
